@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOJO ✿</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -13,6 +13,7 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
 }
 
 html,body{
@@ -20,7 +21,7 @@ width:100%;
 height:100%;
 overflow:hidden;
 font-family:'Patrick Hand',cursive;
-background:#ece1ff;
+background:#e9dcff;
 }
 
 /* BACKGROUND */
@@ -30,9 +31,9 @@ content:'';
 position:fixed;
 inset:0;
 background:
-radial-gradient(circle at top left,#ffffff 0%,transparent 28%),
-radial-gradient(circle at bottom right,#d9b9ff 0%,transparent 35%),
-radial-gradient(circle at center,#f8f1ff 0%,transparent 45%);
+radial-gradient(circle at top left,#ffffff 0%,transparent 30%),
+radial-gradient(circle at bottom right,#d2b5ff 0%,transparent 35%),
+linear-gradient(135deg,#f4ecff,#e8d8ff);
 z-index:-5;
 }
 
@@ -40,26 +41,26 @@ z-index:-5;
 position:fixed;
 inset:0;
 background-image:
-linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
-background-size:38px 38px;
-opacity:.4;
+linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+background-size:40px 40px;
+opacity:.3;
 z-index:-4;
 }
 
-/* FLOATING ELEMENTS */
+/* FLOATERS */
 
 .floaters{
 position:fixed;
 inset:0;
-overflow:hidden;
 pointer-events:none;
-z-index:1;
+overflow:hidden;
+z-index:2;
 }
 
 .floater{
 position:absolute;
-animation:float 12s linear infinite;
+animation:float 13s linear infinite;
 opacity:.55;
 }
 
@@ -69,7 +70,7 @@ transform:translateY(110vh) rotate(0deg);
 opacity:0;
 }
 10%{
-opacity:.55;
+opacity:.5;
 }
 100%{
 transform:translateY(-120vh) rotate(360deg);
@@ -82,11 +83,11 @@ opacity:0;
 .intro{
 position:fixed;
 inset:0;
-background:linear-gradient(135deg,#f7f0ff,#e8d6ff);
 display:flex;
 justify-content:center;
 align-items:center;
-z-index:99999;
+background:linear-gradient(135deg,#f8f2ff,#ead8ff);
+z-index:999999;
 transition:.5s;
 }
 
@@ -96,78 +97,74 @@ pointer-events:none;
 }
 
 .intro-box{
-background:rgba(255,255,255,.55);
-backdrop-filter:blur(18px);
-padding:40px 25px;
 width:90%;
-max-width:390px;
+max-width:380px;
+background:rgba(255,255,255,.4);
+backdrop-filter:blur(20px);
+padding:40px 25px;
 border-radius:35px;
 text-align:center;
-box-shadow:0 20px 60px rgba(112,72,170,.15);
-animation:wobble 6s infinite ease-in-out;
+box-shadow:0 20px 60px rgba(115,80,170,.12);
+animation:wobble 6s infinite;
 }
 
 @keyframes wobble{
 0%,100%{
 transform:rotate(0deg);
 }
-25%{
-transform:rotate(1deg);
-}
-75%{
+50%{
 transform:rotate(-1deg);
 }
 }
 
 .intro h1{
-font-size:4rem;
-color:#7a59ab;
-margin-bottom:10px;
 font-family:'Caveat',cursive;
+font-size:4rem;
+color:#7c58b5;
 }
 
 .typing{
 height:45px;
 font-size:1.5rem;
-color:#946fc9;
-margin-bottom:20px;
+color:#9c7ad3;
+margin:10px 0 18px;
 }
 
 .question{
 font-size:1.3rem;
 line-height:1.5;
-color:#6d5f87;
-margin-bottom:22px;
+color:#6e6186;
+margin-bottom:20px;
 }
 
 .click-text{
 font-size:1rem;
-color:#9d82ca;
+color:#9676c8;
 margin-top:18px;
 }
 
 .btns{
 display:flex;
 justify-content:center;
-gap:15px;
+gap:14px;
 margin-top:15px;
 }
 
 button{
 border:none;
-padding:14px 28px;
-border-radius:40px;
 background:white;
+padding:13px 26px;
+border-radius:40px;
 font-family:'Patrick Hand',cursive;
 font-size:1.2rem;
-color:#7d5ab2;
+color:#7b59b2;
 cursor:pointer;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
 transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 button:hover{
-transform:scale(1.08);
+transform:scale(1.07);
 }
 
 /* MAIN */
@@ -180,7 +177,7 @@ position:relative;
 overflow:hidden;
 }
 
-/* CENTER */
+/* CENTER CARD */
 
 .center{
 position:absolute;
@@ -192,34 +189,35 @@ text-align:center;
 pointer-events:none;
 }
 
-.center h1{
-font-family:'Caveat',cursive;
-font-size:5rem;
-background:white;
-padding:10px 35px;
-border-radius:30px;
-color:#7550aa;
-box-shadow:0 12px 35px rgba(0,0,0,.08);
-animation:rotateText 6s infinite ease-in-out;
+.center-card{
+background:rgba(255,255,255,.45);
+backdrop-filter:blur(18px);
+padding:28px 30px;
+border-radius:35px;
+box-shadow:0 15px 45px rgba(0,0,0,.08);
+animation:centerFloat 6s infinite ease-in-out;
 }
 
-@keyframes rotateText{
+@keyframes centerFloat{
 0%,100%{
-transform:rotate(0deg);
+transform:translateY(0px);
 }
 50%{
-transform:rotate(-2deg);
+transform:translateY(-10px);
 }
+}
+
+.center h1{
+font-family:'Caveat',cursive;
+font-size:4.6rem;
+line-height:1;
+color:#7a56b2;
 }
 
 .center p{
 margin-top:15px;
-font-size:1.3rem;
-background:white;
-display:inline-block;
-padding:10px 20px;
-border-radius:20px;
-color:#8b6cc0;
+font-size:1.1rem;
+color:#896cb9;
 }
 
 /* WALL */
@@ -230,30 +228,32 @@ width:100%;
 height:100%;
 }
 
-/* PHOTOS */
+/* PHOTO */
 
 .photo{
 position:absolute;
-background:white;
-padding:8px;
-border-radius:14px;
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(10px);
+padding:6px;
+border-radius:22px;
 overflow:hidden;
-box-shadow:0 15px 40px rgba(87,58,130,.15);
-transition:.4s;
-cursor:pointer;
+box-shadow:0 15px 35px rgba(77,47,125,.12);
 animation:wobble2 6s infinite ease-in-out;
+cursor:pointer;
+transition:.4s;
 }
 
 .photo:hover{
-transform:scale(1.08) rotate(0deg)!important;
-z-index:9999;
+transform:scale(1.06)!important;
+z-index:999;
 }
 
 .photo img{
 width:100%;
-height:auto;
+height:100%;
+object-fit:cover;
 display:block;
-border-radius:10px;
+border-radius:18px;
 }
 
 @keyframes wobble2{
@@ -261,7 +261,7 @@ border-radius:10px;
 transform:translateY(0px);
 }
 50%{
-transform:translateY(-8px);
+transform:translateY(-7px);
 }
 }
 
@@ -269,32 +269,37 @@ transform:translateY(-8px);
 
 .popup{
 position:fixed;
-background:white;
-padding:18px 20px;
-border-radius:25px;
-box-shadow:0 15px 45px rgba(0,0,0,.15);
-z-index:999999;
-width:260px;
-animation:popup .5s;
+left:50%;
+bottom:25px;
+transform:translateX(-50%);
+width:90%;
+max-width:340px;
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(18px);
+padding:20px;
+border-radius:30px;
+box-shadow:0 18px 50px rgba(0,0,0,.12);
+z-index:9999999;
+animation:popupUp .5s;
+text-align:center;
 }
 
-@keyframes popup{
+@keyframes popupUp{
 from{
 opacity:0;
-transform:scale(.6);
+transform:translateX(-50%) translateY(100px);
 }
 to{
 opacity:1;
-transform:scale(1);
+transform:translateX(-50%) translateY(0px);
 }
 }
 
 .popup h3{
-font-size:1.4rem;
-color:#7754aa;
-margin-bottom:15px;
-text-align:center;
+font-size:1.5rem;
+color:#7752b0;
 line-height:1.4;
+margin-bottom:18px;
 }
 
 .popup-btns{
@@ -304,9 +309,38 @@ gap:10px;
 flex-wrap:wrap;
 }
 
-.popup-btns button{
+.popup button{
 padding:10px 18px;
 font-size:1rem;
+}
+
+/* REACTION */
+
+.reaction{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:5rem;
+z-index:99999999;
+pointer-events:none;
+animation:react .9s;
+}
+
+@keyframes react{
+0%{
+transform:scale(.3);
+opacity:0;
+}
+40%{
+transform:scale(1.2);
+opacity:1;
+}
+100%{
+transform:scale(1);
+opacity:0;
+}
 }
 
 /* ENLARGE */
@@ -314,19 +348,19 @@ font-size:1rem;
 .overlay{
 position:fixed;
 inset:0;
-background:rgba(255,255,255,.4);
+background:rgba(255,255,255,.35);
 backdrop-filter:blur(12px);
 display:none;
 justify-content:center;
 align-items:center;
-z-index:9999999;
+z-index:99999999;
 }
 
 .overlay img{
-max-width:88vw;
+max-width:90vw;
 max-height:88vh;
-border-radius:22px;
-box-shadow:0 25px 70px rgba(0,0,0,.25);
+border-radius:25px;
+box-shadow:0 30px 80px rgba(0,0,0,.2);
 animation:grow .4s;
 }
 
@@ -341,58 +375,81 @@ opacity:1;
 }
 }
 
-/* CLOSE PAGE */
+/* CLOSE BTN */
 
 .close-btn{
 position:fixed;
 bottom:15px;
 right:15px;
-background:white;
-padding:12px 20px;
-border-radius:30px;
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(12px);
+padding:12px 18px;
+border-radius:40px;
 font-size:1rem;
-z-index:99999;
+color:#7d5bb5;
+z-index:9999;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
 cursor:pointer;
-box-shadow:0 10px 30px rgba(0,0,0,.08);
-color:#7a59ab;
 }
 
-/* END PAGE */
+/* END */
 
 .end{
 position:fixed;
 inset:0;
-background:white;
 display:none;
 justify-content:center;
 align-items:center;
-flex-direction:column;
-text-align:center;
+overflow:hidden;
 z-index:999999999;
-padding:20px;
+}
+
+.end::before{
+content:'';
+position:absolute;
+inset:0;
+background:
+linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),
+url('1000028482.jpg');
+background-size:cover;
+background-position:center;
+filter:blur(2px);
+}
+
+.end-box{
+position:relative;
+z-index:2;
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(20px);
+padding:40px 25px;
+border-radius:35px;
+width:90%;
+max-width:420px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,.12);
 }
 
 .end h1{
 font-family:'Caveat',cursive;
-font-size:5rem;
-color:#7754aa;
-line-height:1.1;
-animation:fadeText 2s infinite alternate;
+font-size:4rem;
+line-height:1;
+color:#7752b0;
 }
 
 .end p{
 margin-top:20px;
-font-size:1.6rem;
-color:#777;
+font-size:1.3rem;
 line-height:1.7;
+color:#666;
 }
 
 .love{
 margin-top:25px;
-font-size:3rem;
+font-size:2.8rem;
 color:red;
+font-family:'Montserrat',sans-serif;
+font-weight:600;
 animation:heartbeat 1s infinite;
-font-family:'Caveat',cursive;
 }
 
 @keyframes heartbeat{
@@ -400,16 +457,7 @@ font-family:'Caveat',cursive;
 transform:scale(1);
 }
 50%{
-transform:scale(1.15);
-}
-}
-
-@keyframes fadeText{
-from{
-opacity:.7;
-}
-to{
-opacity:1;
+transform:scale(1.1);
 }
 }
 
@@ -417,20 +465,22 @@ opacity:1;
 
 @media(max-width:768px){
 
+.center{
+width:100%;
+display:flex;
+justify-content:center;
+}
+
+.center-card{
+width:78%;
+}
+
 .center h1{
-font-size:3.6rem;
+font-size:3.7rem;
 }
 
 .center p{
 font-size:1rem;
-}
-
-.photo{
-padding:5px;
-}
-
-.popup{
-width:220px;
 }
 
 }
@@ -442,6 +492,12 @@ width:220px;
 
 <div class="texture"></div>
 <div class="floaters"></div>
+
+<!-- MUSIC -->
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/06/14/audio_5c4b31d7b7.mp3?filename=romantic-background-145106.mp3" type="audio/mp3">
+</audio>
 
 <!-- INTRO -->
 
@@ -475,71 +531,75 @@ click any pic to see the cutest girl ever ✿
 <div class="main" id="main">
 
 <div class="center">
+
+<div class="center-card">
 <h1>happy birthday ✿</h1>
 <p>a tiny internet corner made softly for you</p>
 </div>
 
+</div>
+
 <div class="wall">
 
-<!-- BIGGER FILLED POLAROIDS -->
+<!-- FULL MOBILE GRID -->
 
-<div class="photo" style="top:-1%;left:-2%;width:22%;transform:rotate(-6deg)">
+<div class="photo" style="top:1%;left:2%;width:23%;height:16%;">
 <img src="20250519_122521.jpg">
 </div>
 
-<div class="photo" style="top:0%;left:17%;width:22%;transform:rotate(4deg)">
+<div class="photo" style="top:1%;left:26%;width:22%;height:16%;">
 <img src="20250519_123229.jpg">
 </div>
 
-<div class="photo" style="top:-2%;left:36%;width:22%;transform:rotate(-3deg)">
+<div class="photo" style="top:1%;left:49%;width:22%;height:16%;">
 <img src="20250519_123353.jpg">
 </div>
 
-<div class="photo" style="top:1%;left:55%;width:22%;transform:rotate(5deg)">
+<div class="photo" style="top:1%;left:72%;width:26%;height:16%;">
 <img src="20250524_094558.jpg">
 </div>
 
-<div class="photo" style="top:-1%;left:74%;width:22%;transform:rotate(-5deg)">
+<div class="photo" style="top:19%;left:2%;width:30%;height:22%;">
 <img src="20250524_095159.jpg">
 </div>
 
-<div class="photo" style="top:34%;left:-1%;width:20%;transform:rotate(4deg)">
+<div class="photo" style="top:19%;left:34%;width:30%;height:22%;">
 <img src="20250524_095208.jpg">
 </div>
 
-<div class="photo" style="top:34%;left:17%;width:22%;transform:rotate(-5deg)">
+<div class="photo" style="top:19%;left:66%;width:32%;height:22%;">
 <img src="20250524_112802.jpg">
 </div>
 
-<div class="photo" style="top:36%;left:36%;width:22%;transform:rotate(4deg)">
+<div class="photo" style="top:43%;left:2%;width:23%;height:18%;">
 <img src="20250531_102802.jpg">
 </div>
 
-<div class="photo" style="top:35%;left:56%;width:20%;transform:rotate(-4deg)">
+<div class="photo" style="top:43%;left:27%;width:22%;height:18%;">
 <img src="20250531_110751.jpg">
 </div>
 
-<div class="photo" style="top:34%;left:74%;width:22%;transform:rotate(5deg)">
+<div class="photo" style="top:43%;left:51%;width:23%;height:18%;">
 <img src="20251222_124836.jpg">
 </div>
 
-<div class="photo" style="top:67%;left:-2%;width:22%;transform:rotate(-6deg)">
+<div class="photo" style="top:43%;left:76%;width:22%;height:18%;">
 <img src="1000028479.jpg">
 </div>
 
-<div class="photo" style="top:68%;left:18%;width:20%;transform:rotate(5deg)">
+<div class="photo" style="top:63%;left:2%;width:30%;height:22%;">
 <img src="1000028482.jpg">
 </div>
 
-<div class="photo" style="top:67%;left:36%;width:22%;transform:rotate(-4deg)">
+<div class="photo" style="top:63%;left:34%;width:30%;height:22%;">
 <img src="1000028485.jpg">
 </div>
 
-<div class="photo" style="top:68%;left:56%;width:20%;transform:rotate(5deg)">
+<div class="photo" style="top:63%;left:66%;width:32%;height:22%;">
 <img src="1000028487.jpg">
 </div>
 
-<div class="photo" style="top:67%;left:74%;width:22%;transform:rotate(-5deg)">
+<div class="photo" style="top:86%;left:2%;width:96%;height:13%;">
 <img src="1000028526.jpg">
 </div>
 
@@ -561,6 +621,8 @@ if you want to close this click here ✿
 
 <div class="end" id="end">
 
+<div class="end-box">
+
 <h1>
 THANK YOU <br>
 SORRY <br>
@@ -578,21 +640,20 @@ LOVE YOU ❤️
 
 </div>
 
+</div>
+
 <script>
 
 /* TYPING */
 
-const texts = [
+const texts=[
 "flowers suit you ✿",
 "still the same soft energy",
 "pretty little memories",
 "tiny happy moments"
 ];
 
-let i=0;
-let j=0;
-let current='';
-let deleting=false;
+let i=0,j=0,current='',deleting=false;
 
 function type(){
 
@@ -636,7 +697,7 @@ document.getElementById('main').style.display='block';
 
 if(!ans){
 
-document.querySelector('.center p').innerHTML =
+document.querySelector('.center p').innerHTML=
 "thats sad but still happy birthday ☁️";
 
 }
@@ -649,9 +710,9 @@ showPopups();
 
 /* FLOATERS */
 
-const container=document.querySelector('.floaters');
+const floaters=document.querySelector('.floaters');
 
-const arr=['✿','❀','🌸','✨','☁️','♡'];
+const arr=['✿','❀','✨','☁️','🌸','♡'];
 
 for(let i=0;i<45;i++){
 
@@ -663,15 +724,15 @@ f.innerHTML=arr[Math.floor(Math.random()*arr.length)];
 
 f.style.left=Math.random()*100+'vw';
 
-f.style.fontSize=(Math.random()*22+12)+'px';
+f.style.fontSize=(Math.random()*20+12)+'px';
 
 f.style.animationDuration=(Math.random()*10+8)+'s';
 
-container.appendChild(f);
+floaters.appendChild(f);
 
 }
 
-/* IMAGE ENLARGE */
+/* ENLARGE */
 
 document.querySelectorAll('.photo img').forEach(img=>{
 
@@ -691,24 +752,39 @@ document.getElementById('overlay').style.display='none';
 
 }
 
-/* POPUPS */
+/* REACTION */
 
-function createPopup(question,btn1,btn2,top,left){
+function reaction(emoji){
+
+const r=document.createElement('div');
+
+r.classList.add('reaction');
+
+r.innerHTML=emoji;
+
+document.body.appendChild(r);
+
+setTimeout(()=>{
+r.remove();
+},900);
+
+}
+
+/* POPUP */
+
+function createPopup(question,b1,b2,e1,e2){
 
 const pop=document.createElement('div');
 
 pop.classList.add('popup');
-
-pop.style.top=top;
-pop.style.left=left;
 
 pop.innerHTML=`
 
 <h3>${question}</h3>
 
 <div class="popup-btns">
-<button onclick="this.parentElement.parentElement.remove()">${btn1}</button>
-<button onclick="this.parentElement.parentElement.remove()">${btn2}</button>
+<button onclick="reaction('${e1}'); this.closest('.popup').remove()">${b1}</button>
+<button onclick="reaction('${e2}'); this.closest('.popup').remove()">${b2}</button>
 </div>
 
 `;
@@ -716,14 +792,14 @@ pop.innerHTML=`
 document.body.appendChild(pop);
 
 setTimeout(()=>{
-
 if(pop.parentElement){
 pop.remove();
 }
-
 },9000);
 
 }
+
+/* POPUPS */
 
 function showPopups(){
 
@@ -732,8 +808,8 @@ createPopup(
 "did you like this or not? ✿",
 "yes",
 "very much",
-"12%",
-"6%"
+"🥺💖",
+"🌸✨"
 );
 },4000);
 
@@ -742,8 +818,8 @@ createPopup(
 "mujhe party milegi ya nhi 🎂",
 "yes",
 "bilkul yes",
-"68%",
-"68%"
+"🥳🎂",
+"🎉💃"
 );
 },9000);
 
@@ -752,8 +828,8 @@ createPopup(
 "what will i get on my birthday ☁️",
 "gift",
 "surprise",
-"20%",
-"72%"
+"🎁✨",
+"😱🎊"
 );
 },14000);
 
@@ -762,8 +838,8 @@ createPopup(
 "are you annoyed by this 😭",
 "nhi",
 "bilkul nhi",
-"72%",
-"8%"
+"🥹💗",
+"😌🌸"
 );
 },19000);
 
@@ -772,8 +848,8 @@ createPopup(
 "is this better than last year or not ✨",
 "yes",
 "no",
-"42%",
-"38%"
+"😎💜",
+"🙄☁️"
 );
 },24000);
 
